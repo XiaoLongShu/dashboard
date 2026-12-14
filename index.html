@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fc">
+  <meta name="description" content="XiaoLong Dashboard — a calm space for notes, tasks and everyday tools.">
+  <title>XiaoLong Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="XiaoLong Dashboard 首页">
+        <span class="brand-mark">x</span>
+        <span>XiaoLong <span class="brand-light">Dashboard</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="date-label" id="date-label"></span>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow" id="greeting">YOUR PERSONAL SPACE</p>
+          <h1>你好，<span>晓龙</span>。</h1>
+          <p class="welcome-subtitle">把想法收好，把今天过好。</p>
+        </div>
+        <div class="clock-card">
+          <span class="clock-label">LOCAL TIME</span>
+          <strong id="clock">--:--</strong>
+          <span id="full-date">正在读取日期…</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div><p class="eyebrow">QUICK ACCESS</p><h2>快捷入口</h2></div>
+          <span class="section-note">常用网站，一键抵达</span>
+        </div>
+        <div class="quick-grid">
+          <a class="quick-card" href="https://github.com/XiaoLongShu" target="_blank" rel="noreferrer"><span class="quick-icon github">⌘</span><span><strong>GitHub</strong><small>代码与项目</small></span><span class="arrow">↗</span></a>
+          <a class="quick-card" href="https://chatgpt.com" target="_blank" rel="noreferrer"><span class="quick-icon ai">✳</span><span><strong>ChatGPT</strong><small>AI 助手</small></span><span class="arrow">↗</span></a>
+          <a class="quick-card" href="https://www.youtube.com" target="_blank" rel="noreferrer"><span class="quick-icon video">▶</span><span><strong>YouTube</strong><small>视频与灵感</small></span><span class="arrow">↗</span></a>
+          <a class="quick-card" href="https://www.notion.so" target="_blank" rel="noreferrer"><span class="quick-icon notes">▤</span><span><strong>Notion</strong><small>知识与整理</small></span><span class="arrow">↗</span></a>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="panel tasks-panel">
+          <div class="panel-heading"><div><p class="eyebrow">TODAY</p><h2>今日待办</h2></div><span class="count" id="task-count">0 项</span></div>
+          <form class="task-form" id="task-form">
+            <input id="task-input" type="text" maxlength="100" placeholder="添加一件要完成的事…" autocomplete="off" aria-label="新的待办事项">
+            <button class="primary-button" type="submit">添加</button>
+          </form>
+          <ul class="task-list" id="task-list" aria-live="polite"></ul>
+          <p class="empty-state" id="task-empty">今天也可以从一件小事开始。☀️</p>
+        </section>
+
+        <section class="panel notes-panel">
+          <div class="panel-heading"><div><p class="eyebrow">QUICK NOTES</p><h2>随手记</h2></div><span class="save-state" id="save-state">自动保存</span></div>
+          <textarea id="quick-notes" placeholder="突然想到什么？先记在这里…"></textarea>
+          <div class="notes-footer"><span>内容仅保存在当前浏览器</span><button class="text-button" id="clear-notes" type="button">清空笔记</button></div>
+        </section>
+      </div>
+
+      <section class="quote-strip">
+        <span class="quote-mark">“</span>
+        <p>Make room for what matters.</p>
+        <span class="quote-caption">给重要的事情，留一点空间。</span>
+      </section>
+    </main>
+
+    <footer><span>© <span id="year"></span> XiaoLong Dashboard</span><span>Made for everyday life <span class="footer-dot">•</span> v0.1</span></footer>
+  </div>
+</body>
+</html>
